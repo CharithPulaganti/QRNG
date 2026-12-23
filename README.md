@@ -1,208 +1,444 @@
-QRNG — Quantum Random Number Generator
-A web-based Quantum Random Number Generator (QRNG) prototype that demonstrates quantum-circuit-based random bit generation using Qiskit and Qiskit Aer, with a FastAPI backend and React frontend.
+# ⚛️ Quantum Random Number Generator (QRNG)
 
-The project provides a platform for generating random bit sequences, processing outputs, and presenting results through a web dashboard.
-Note: The current implementation uses a Qiskit simulator rather than physical quantum hardware. Statistical and cryptographic validation are required before considering the generated outputs suitable for security-critical applications.
+<p align="center">
+  <strong>A Web-Based Quantum Random Number Generation Prototype</strong>
+  <br />
+  Exploring quantum-circuit-based random bit generation using Qiskit, FastAPI, and React.
+</p>
 
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-Backend-blue?logo=python" />
+  <img src="https://img.shields.io/badge/React-Frontend-61DAFB?logo=react" />
+  <img src="https://img.shields.io/badge/FastAPI-API-009688?logo=fastapi" />
+  <img src="https://img.shields.io/badge/Qiskit-Quantum%20Computing-6929C4?logo=ibm" />
+  <img src="https://img.shields.io/badge/Status-Prototype-orange" />
+</p>
 
-1. Project Overview
-The main objective of this project is to explore quantum-circuit-based random bit generation through a web application.
+---
 
-Unlike conventional pseudorandom number generators (PRNGs), which use deterministic algorithms, QRNG explores quantum measurement outcomes as a source of randomness.
+## 📌 Table of Contents
 
-The system uses Hadamard gates to create quantum superposition and measurement operations to obtain classical binary outcomes. These outcomes are processed by the backend and displayed through the web interface.
-2. Technology Stack
-Technology	Purpose
-Python	Backend programming
-Qiskit	Quantum circuit construction
-Qiskit Aer	Quantum circuit simulation
-FastAPI	Backend API development
-React.js	Frontend development
-Vite	Frontend development environment
-Recharts	Data visualization
-NumPy / SciPy	Numerical and statistical operations
+- [About the Project](#-about-the-project)
+- [Project Objectives](#-project-objectives)
+- [Key Features](#-key-features)
+- [System Architecture](#-system-architecture)
+- [QRNG Workflow](#-qrng-workflow)
+- [Technologies Used](#-technologies-used)
+- [Project Structure](#-project-structure)
+- [Installation and Setup](#-installation-and-setup)
+- [How It Works](#-how-it-works)
+- [API Endpoints](#-api-endpoints)
+- [Screenshots](#-screenshots)
+- [Demo](#-demo)
+- [Current Limitations](#-current-limitations)
+- [Future Enhancements](#-future-enhancements)
+- [Contributors](#-contributors)
 
-3. System Architecture
-The QRNG application follows a three-layer architecture.
-A. Frontend – React
-The frontend provides an interactive dashboard that allows users to:
-- Generate random bit sequences.
-- Configure generation parameters.
-- View generated binary outputs.
-- Visualize available generation information.
-- Interact with backend services.
-B. Backend – FastAPI
-The backend manages communication between the frontend and quantum generation module. It handles API requests, coordinates generation operations, processes outputs, and returns responses.
-C. Quantum Generation – Qiskit
-Qiskit is used to construct quantum circuits, apply Hadamard gates, perform measurements, and execute circuits using the Qiskit Aer simulator.
-System Workflow
-       User
-        |
-        v
- React Frontend
-        |
-        v
-  FastAPI Backend
-        |
-        v
- Qiskit Quantum Circuit
-        |
-        v
-    Hadamard Gate
-        |
-        v
-     Measurement
-        |
-        v
- Qiskit Aer Simulator
-        |
-        v
- Generated Bit Sequence
-        |
-        v
-   React Dashboard
+---
 
+## 🌌 About the Project
 
-4. Quantum Circuit Generation
-The system uses the Hadamard gate and measurement operations to generate binary outcomes.
+The **Quantum Random Number Generator (QRNG)** is a web-based prototype that explores random bit generation using quantum circuit simulation.
 
-Hadamard Gate:
+Traditional pseudorandom number generators use mathematical algorithms to produce sequences that appear random. Quantum random number generation explores a different approach by using quantum phenomena, such as superposition and measurement, as a source of randomness.
 
-The Hadamard gate transforms an initial qubit state into an equal superposition of two computational basis states.
-\[
-H|0\rangle = \frac{|0\rangle+|1\rangle}{\sqrt{2}}
-\]
+This project uses **Qiskit** to construct quantum circuits, **FastAPI** to manage backend operations, and **React** to provide an interactive web interface.
 
-In the ideal circuit model, the measurement probabilities are:
-- Probability of 0 = 50%.
-- Probability of 1 = 50%.
-Measurement:
+The current prototype demonstrates simulation-based random bit generation and presents the generated output through a web application. It uses the Qiskit Aer simulator and does not access physical quantum hardware.
 
-The measurement operation converts the quantum state into a classical binary outcome (0 or 1). Multiple outcomes are combined to form a random bit sequence.
+## 🎯 Project Objectives
 
-The quantum circuits are executed using Qiskit Aer, providing a simulation-based demonstration without requiring physical quantum hardware.
-5. Randomness Extraction Methods
-The backend contains two post-processing methods.
-A. Von Neumann Extractor
-The Von Neumann method processes binary sequences in pairs to remove certain types of statistical bias.
-Input	Output
-00	Discard
-11	Discard
-01	0
-10	1
+- Explore quantum computing concepts through practical implementation.
+- Construct quantum circuits using Qiskit.
+- Demonstrate superposition and measurement operations.
+- Generate and present random bit sequences through a web application.
+- Integrate quantum circuit simulation with a backend API.
+- Establish a foundation for future statistical randomness evaluation.
 
-This method relies on assumptions about the input bits, including independence and consistent probabilities.
-B. SHA-256 Processing
-SHA-256 is a cryptographic hash function that converts input data into a fixed-length 256-bit digest.
+## 🚀 Key Features
 
-It can be used to process generated binary data into a fixed-length hash output. However, hashing alone does not establish sufficient entropy or guarantee cryptographic security.
-6. Statistical Randomness Evaluation
-The backend contains implementations of selected statistical tests for examining different properties of binary sequences.
-Test	Purpose
-Monobit Test	Examines the balance between zeros and ones.
-Runs Test	Examines consecutive sequences of identical bits.
-Block Frequency Test	Evaluates the frequency distribution within blocks.
-Serial Test	Examines the frequency of binary patterns.
-Approximate Entropy	Evaluates the occurrence of repeated patterns.
-Autocorrelation Test	Examines relationships between bits at different positions.
+| Feature | Description |
+|---|---|
+| Quantum Circuit Simulation | Constructs quantum circuits using Qiskit. |
+| Hadamard Gate | Applies Hadamard gates to create superposition. |
+| Quantum Measurement | Measures qubits and obtains classical measurement outcomes. |
+| Random Bit Generation | Demonstrates simulation-based bit generation. |
+| FastAPI Backend | Handles frontend requests and backend processing. |
+| React Interface | Provides a web-based interface for interacting with the prototype. |
+| Output Presentation | Displays generated bit sequences through the dashboard. |
 
-These tests are inspired by selected methods from NIST SP 800-22. They do not constitute a complete NIST test suite or certification.
+---
 
-Current status: Statistical testing and integrated result visualization require further integration and validation. No experimentally validated randomness or cryptographic security claims are made.
-7. Key Generation and Processing
-The backend includes an API for generating key outputs using SHA-256-based processing.
+## 🏗️ System Architecture
 
-The documented functionality includes:
-- Configurable key length.
-- Binary and hexadecimal representations.
-- SHA-256 processing.
-- Checksum generation.
-The generated outputs should not be considered production-ready cryptographic keys without appropriate entropy assessment and security validation.
-8. API Endpoints
-The FastAPI backend provides the following endpoints:
-Method	Endpoint	Description
-GET	/api/health	Checks backend availability.
-GET	/api/bits	Generates random bit sequences.
-POST	/api/extract	Processes binary sequences.
-GET	/api/key	Generates key outputs.
-POST	/api/report	Executes statistical test functions.
-GET	/api/download/raw/txt	Downloads raw binary output.
-GET	/api/download/final/txt	Downloads processed output as TXT.
-GET	/api/download/final/bin	Downloads processed output as BIN.
+The project follows a frontend-backend architecture with quantum circuit simulation integrated into the backend.
 
-Interactive API documentation is available through:
+```mermaid
+flowchart TD
+    A[User] --> B[React Frontend]
+    B --> C[FastAPI Backend]
+    C --> D[QRNG Processing Module]
+    D --> E[Qiskit Quantum Circuit]
+    E --> F[Hadamard Gate]
+    F --> G[Measurement]
+    G --> H[Qiskit Aer Simulator]
+    H --> I[Backend Output Processing]
+    I --> C
+    C --> B
+    B --> J[Display Generated Output]
+```
 
-http://localhost:8000/docs
-9. Installation and Execution
-Backend Setup
-Open PowerShell:
+### Architecture Components
+
+**1. React Frontend**
+
+Provides the user interface and allows users to interact with the QRNG application.
+
+**2. FastAPI Backend**
+
+Receives frontend requests, coordinates backend processing, and returns responses.
+
+**3. QRNG Processing Module**
+
+Manages the random generation workflow and quantum circuit operations.
+
+**4. Qiskit and Aer Simulator**
+
+Constructs and executes quantum circuits in a simulated environment.
+
+**5. Output Interface**
+
+Displays the generated output to the user through the web application.
+
+---
+
+## 🔄 QRNG Workflow
+
+The following diagram illustrates the general workflow of the prototype.
+
+```mermaid
+flowchart TD
+    A([Start]) --> B[User Requests Random Bits]
+    B --> C[Frontend Sends API Request]
+    C --> D[FastAPI Receives Request]
+    D --> E[Construct Quantum Circuit]
+    E --> F[Apply Hadamard Gate]
+    F --> G[Perform Measurement]
+    G --> H[Execute Using Aer Simulator]
+    H --> I[Process Measurement Output]
+    I --> J[Return Response]
+    J --> K[Display Output in React]
+    K --> L([End])
+```
+
+---
+
+## 🧰 Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| Python | Backend programming |
+| Qiskit | Quantum circuit construction |
+| Qiskit Aer | Quantum circuit simulation |
+| FastAPI | Backend API development |
+| React.js | Frontend development |
+| JavaScript | Frontend application logic |
+| HTML5 | Webpage structure |
+| CSS3 | User interface styling |
+| Vite | Frontend development and build tooling |
+
+---
+
+## 📁 Project Structure
+
+```text
+QRNG_Working/
+│
+├── backend/
+│   ├── app.py
+│   ├── requirements.txt
+│   ├── storage.py
+│   │
+│   ├── routers/
+│   │   ├── bits.py
+│   │   ├── extract.py
+│   │   ├── key.py
+│   │   ├── report.py
+│   │   └── download.py
+│   │
+│   ├── qrng/
+│   │   ├── generator.py
+│   │   ├── extractor.py
+│   │   ├── tests.py
+│   │   └── report.py
+│   │
+│   └── Dockerfile
+│
+├── frontend/
+│   ├── index.html
+│   ├── package.json
+│   ├── vite.config.js
+│   │
+│   └── src/
+│       ├── App.jsx
+│       ├── main.jsx
+│       │
+│       ├── components/
+│       │   ├── Dashboard.jsx
+│       │   ├── PValueTable.jsx
+│       │   ├── RandomnessReport.jsx
+│       │   └── TokenGenerator.jsx
+│       │
+│       └── services/
+│           └── api.js
+│
+└── README.md
+```
+
+---
+
+## ⚙️ Installation and Setup
+
+### Prerequisites
+
+Make sure the following tools are installed:
+
+- Python 3.10 or later
+- Node.js
+- npm
+- Git
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/CharithPulaganti/QRNG.git
+```
+
+```bash
+cd QRNG
+```
+
+### 2. Backend Setup
+
+Navigate to the backend directory:
+
+```bash
 cd backend
-
+```
 
 Create a virtual environment:
-py -3.11 -m venv .venv
 
+```bash
+python -m venv .venv
+```
 
-Activate it:
-.\.venv\Scripts\Activate.ps1
+Activate the environment on Windows:
 
+```powershell
+.venv\Scripts\Activate.ps1
+```
 
-Install dependencies:
-python -m pip install --upgrade pip
+Install the dependencies:
+
+```bash
 pip install -r requirements.txt
-pip install qiskit==2.6.2 qiskit-aer==0.18.2
+```
 
+If Qiskit and Qiskit Aer are not included in the requirements file, install them separately:
 
-Start the backend:
+```bash
+pip install qiskit qiskit-aer
+```
+
+Start the backend server:
+
+```bash
 python -m uvicorn app:app --reload
-
+```
 
 Backend URL:
 
-http://localhost:8000
-Frontend Setup
-Open another terminal:
-cd frontend
+```text
+http://127.0.0.1:8000
+```
 
+### 3. Frontend Setup
+
+Open another terminal and navigate to the frontend directory:
+
+```bash
+cd frontend
+```
 
 Install dependencies:
+
+```bash
 npm install
+```
 
+Start the frontend development server:
 
-Start the frontend:
+```bash
 npm run dev
+```
 
+Open the local URL displayed in your terminal, usually:
 
-Open the application:
-
+```text
 http://localhost:5173
-10. Security Considerations
-The project explores quantum-circuit-based random bit generation and selected post-processing techniques.
+```
 
-Important considerations include:
-- Simulator-generated outputs are not direct physical quantum entropy.
-- Statistical randomness does not automatically establish cryptographic security.
-- SHA-256 processing does not independently guarantee randomness.
-- Entropy assessment is necessary before using generated outputs for cryptographic applications.
-- Generated key material should be handled securely and should not be exposed through application logs.
-11. Current Implementation and Future Enhancements
-Current Implementation
-- Quantum circuit construction using Qiskit.
-- Hadamard gate and measurement operations.
-- Qiskit Aer simulator execution.
-- FastAPI backend integration.
-- React-based web dashboard.
-- Random bit generation and output presentation.
-- Backend source implementations for extraction and statistical testing.
-Future Enhancements
-1. Integrate and validate statistical randomness testing within the dashboard.
-2. Display statistical results, p-values, and evaluation reports.
-3. Improve extraction methods and evaluate their effectiveness.
-4. Compare QRNG outputs with conventional PRNG outputs.
-5. Evaluate entropy and cryptographic suitability.
-6. Explore execution using physical quantum hardware.
-7. Improve scalability and generation performance.
-12. Conclusion
-The Quantum Random Number Generator project demonstrates the integration of quantum-circuit-based bit generation with modern web technologies. By combining Qiskit, FastAPI, and React, the prototype provides an accessible platform for generating and presenting binary sequences through quantum circuit simulation.
+---
 
-The project establishes a foundation for further research into quantum-based random number generation, statistical evaluation, and potential applications in cybersecurity and other computing domains.
+## 🧠 How It Works
+
+### 1. Quantum Superposition
+
+The Hadamard gate is applied to a qubit to place it into an equal superposition of the computational basis states.
+
+Mathematically:
+
+\[
+H|0\rangle = \frac{|0\rangle + |1\rangle}{\sqrt{2}}
+\]
+
+This represents an equal probability of obtaining either 0 or 1 when measured.
+
+### 2. Quantum Measurement
+
+The measurement operation converts the qubit's quantum state into a classical measurement outcome.
+
+The possible outcomes are:
+
+- `0`
+- `1`
+
+### 3. Quantum Circuit Simulation
+
+The circuit is executed using Qiskit Aer Simulator. This allows the project to demonstrate quantum circuit operations without requiring access to physical quantum hardware.
+
+### 4. Output Processing
+
+The backend processes the simulator output and provides the generated result to the frontend for presentation.
+
+> **Important:** Simulator-based output is not equivalent to entropy collected from a physical quantum device. The prototype has not yet undergone statistical randomness or cryptographic security validation.
+
+---
+
+## 🔌 API Endpoints
+
+The backend exposes the following API routes:
+
+| Endpoint | Purpose |
+|---|---|
+| `/` | Root endpoint |
+| `/api/health` | Backend health check |
+| `/api/bits` | Random bit generation |
+| `/api/extract` | Extraction operation |
+| `/api/key` | Key generation endpoint |
+| `/api/report` | Randomness report endpoint |
+| `/api/download/raw/txt` | Download raw output as text |
+| `/api/download/final/txt` | Download final output as text |
+| `/api/download/final/bin` | Download final output as binary |
+
+Refer to the backend source code for the exact request parameters and response formats.
+
+---
+
+## 🖥️ Screenshots
+
+Add actual screenshots of your running application in the following locations.
+
+Create a folder named `screenshots` in the project root.
+
+```text
+QRNG_Working/
+│
+├── screenshots/
+│   ├── dashboard.png
+│   ├── generation-output.png
+│   └── api-response.png
+│
+└── README.md
+```
+
+### Main Dashboard
+
+![QRNG Dashboard](screenshots/dashboard.png)
+
+### Random Bit Generation Output
+
+![QRNG Generation Output](screenshots/generation-output.png)
+
+### API Response
+
+![QRNG API Response](screenshots/api-response.png)
+
+---
+
+## 🎥 Demo
+
+Explore the QRNG project demonstration:
+
+**[View QRNG Project Demo](https://drive.google.com/drive/folders/1cXsXRG9KKBr2b7blT94wPSydSLUXLL6J?usp=sharing)**
+
+**GitHub Repository:**  
+[CharithPulaganti/QRNG](https://github.com/CharithPulaganti/QRNG)
+
+---
+
+## ⚠️ Current Limitations
+
+The current project is a prototype intended to demonstrate quantum circuit simulation and web-based output presentation.
+
+- Execution is performed using the Qiskit Aer simulator, not physical quantum hardware.
+- The prototype does not establish that its output contains physical quantum entropy.
+- Statistical randomness tests have not been integrated and validated end-to-end.
+- Cryptographic security and suitability for production key generation have not been established.
+- Further evaluation is required before using the output in security-critical applications.
+
+---
+
+## 🔮 Future Enhancements
+
+The following improvements are planned for future development:
+
+- Integration of statistical randomness tests.
+- Frequency, runs, chi-square, and entropy evaluation.
+- Randomness test results and visualization dashboard.
+- Configurable bit lengths and generation parameters.
+- Comparison with conventional pseudorandom number generators.
+- Execution on physical quantum hardware.
+- Performance evaluation and scalability improvements.
+- Further cryptographic security analysis.
+
+---
+
+## 👨‍💻 Contributors
+
+**SKY HIGH CODERS**
+
+**Project Lead & Developer:**  
+Charith Pulaganti
+
+**Project Guide:**  
+Dr. Mooramreddy Sreedevi
+
+Sri Venkateswara University College of Commerce, Management and Computer Science  
+Tirupati, Andhra Pradesh, India
+
+---
+
+## 📜 Acknowledgements
+
+- IBM Quantum and the Qiskit development community for quantum computing tools and resources.
+- The FastAPI and React communities for backend and frontend development resources.
+- Our project guide and institution for their guidance and support.
+
+---
+
+<p align="center">
+  <strong>⚛️ Exploring the possibilities of quantum computing through practical implementation.</strong>
+  <br />
+  <sub>Built by CHARITH PULAGANTI</sub>
+</p>
